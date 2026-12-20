@@ -1,0 +1,16 @@
+{
+  "project_info": {
+    "project_number": "433738662335",
+    "project_id": "sms-pay-f18d0",
+    "storage_bucket": "sms-pay-f18d0.firebasestorage.app"
+  },
+  "client": [{
+    "client_info": {
+      "mobilesdk_app_id": "1:433738662335:android:ece585de9876ff33d1610a",
+      "android_client_info": { "package_name": "com.smspay.app" }
+    },
+    "api_key": [{ "current_key": "AIzaSyC3seKAobzmclHlskeXSfxbGdj56hfAv3c" }],
+    "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+  }],
+  "configuration_version": "1"
+}
