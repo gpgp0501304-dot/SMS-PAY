@@ -22,10 +22,14 @@ service cloud.firestore {
     }
     match /users/{uid} {
       allow read: if owner(uid) || isAdmin();
-      allow create: if owner(uid)
+      // Signup approval is an admin-created profile; clients cannot self-approve.
+      allow create: if isAdmin()
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'approved';
+      allow update: if isAdmin()
         && request.resource.data.uid == uid
         && request.resource.data.role == 'user';
-      allow update: if isAdmin();
       allow delete: if isAdmin();
     }
     match /wallets/{uid} {
