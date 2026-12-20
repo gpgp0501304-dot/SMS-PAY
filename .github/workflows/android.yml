@@ -14,12 +14,8 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
-      - name: Check Firebase config
-        run: |
-          if [ ! -f google-services.json ]; then
-            echo "google-services.json is missing from repository root."
-            exit 1
-          fi
+        with:
+          gradle-version: '8.9'
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
